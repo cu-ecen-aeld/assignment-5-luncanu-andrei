@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# Init script for aesdsocket
+# Placement: /etc/init.d/S99aesdsocket
+
+case "$1" in
+    start)
+        echo "Starting aesdsocket"
+        # -S: Start
+        # -n: process name
+        # -a: path to executable
+        # -- -d: pass the -d (daemon) flag to your program
+        start-stop-daemon -S -n aesdsocket -a /usr/bin/aesdsocket -- -d
+        ;;
+    stop)
+        echo "Stopping aesdsocket"
+        # -K: Kill/Stop
+        # -n: process name
+        # -s: signal to send
+        start-stop-daemon -K -n aesdsocket -s TERM
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+esac
+
+exit 0
